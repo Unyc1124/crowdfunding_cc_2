@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crowdfunding Blockchain Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      background: rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffd700;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ffd700;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffea00;
+      transform: scale(1.03);
+    }
+
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: #00ffcc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🚀 Crowdfunding Investment Platform — 2 Channel Simulation
+</header>
+
+<div class="container">
+
+  <!-- Startup Panel -->
+  <div class="card">
+    <h2>Startup Dashboard</h2>
+
+    <input id="campID" placeholder="Campaign ID" />
+    <input id="campTitle" placeholder="Campaign Title" />
+
+    <button onclick="submitCampaign()">Submit Campaign</button>
+
+    <div class="status" id="campStatus"></div>
+  </div>
+
+
+  <!-- Validator Panel -->
+  <div class="card">
+    <h2>Validator Dashboard</h2>
+
+    <input id="approveID" placeholder="Campaign ID" />
+
+    <button onclick="approveCampaign()">Approve Campaign</button>
+
+    <div class="status" id="approveStatus"></div>
+  </div>
+
+
+  <!-- Investor Panel -->
+  <div class="card">
+    <h2>Investor Dashboard</h2>
+
+    <input id="investID" placeholder="Investment ID" />
+    <input id="investCampID" placeholder="Campaign ID" />
+    <input id="investorID" placeholder="Investor ID" />
+    <input id="amount" placeholder="Amount" />
+
+    <button onclick="investFunds()">Invest Funds</button>
+
+    <div class="status" id="investStatus"></div>
+  </div>
+
+</div>
+
+<footer>
+  Hyperledger Fabric • Microfab • Two Channel Architecture
+</footer>
+
+
+<script>
+
+const API = "http://localhost:3000";
+
+async function submitCampaign() {
+  const id = document.getElementById('campID').value;
+  const title = document.getElementById('campTitle').value;
+
+  const res = await fetch(`${API}/campaign`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, title })
+  });
+
+  document.getElementById('campStatus').innerText = await res.text();
+}
+
+
+async function approveCampaign() {
+  const id = document.getElementById('approveID').value;
+
+  const res = await fetch(`${API}/approve`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id })
+  });
+
+  document.getElementById('approveStatus').innerText = await res.text();
+}
+
+
+async function investFunds() {
+  const investID = document.getElementById('investID').value;
+  const campaignID = document.getElementById('investCampID').value;
+  const investorID = document.getElementById('investorID').value;
+  const amount = document.getElementById('amount').value;
+
+  const res = await fetch(`${API}/invest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ investID, campaignID, investorID, amount })
+  });
+
+  document.getElementById('investStatus').innerText = await res.text();
+}
+
+</script>
+
+</body>
+</html>
